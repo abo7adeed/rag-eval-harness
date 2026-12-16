@@ -37,13 +37,25 @@ whose gold paragraph is missing from the corpus is dropped rather than scored as
 
 ## Results (10,570 questions, full corpus)
 
-| configuration | R@1 | R@5 | R@10 | R@20 | MRR@10 | nDCG@10 | Ans@1 | Ans@5 | EM | F1 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| BM25, stemmed | **0.763** | **0.919** | **0.944** | **0.965** | **0.829** | **0.858** | **0.787** | **0.924** | 0.123 | 0.234 |
-| BM25, no stemming | 0.748 | 0.904 | 0.934 | 0.957 | 0.816 | 0.845 | 0.772 | 0.913 | 0.121 | 0.227 |
-| TF-IDF cosine | 0.714 | 0.899 | 0.937 | 0.963 | 0.794 | 0.829 | 0.738 | 0.908 | 0.111 | 0.215 |
-| BM25 + sentence rerank | 0.763 | 0.913 | 0.943 | 0.965 | 0.828 | 0.856 | 0.783 | 0.919 | 0.127 | **0.240** |
-| reader alone, gold paragraph (2,000 questions) | | | | | | | | | 0.143 | 0.257 |
+Retrieval, per configuration:
+
+| configuration | R@1 | R@5 | R@10 | R@20 | MRR@10 | nDCG@10 |
+| --- | --- | --- | --- | --- | --- | --- |
+| BM25, stemmed | **0.763** | **0.919** | **0.944** | **0.965** | **0.829** | **0.858** |
+| BM25, no stemming | 0.748 | 0.904 | 0.934 | 0.957 | 0.816 | 0.845 |
+| TF-IDF cosine | 0.714 | 0.899 | 0.937 | 0.963 | 0.794 | 0.829 |
+| BM25 + sentence rerank | 0.763 | 0.913 | 0.943 | 0.965 | 0.828 | 0.856 |
+
+Answers, per configuration. Ans@k is the share of questions whose gold answer string is inside
+the retrieved passage; EM and F1 compare the reader's answer to the gold answers:
+
+| configuration | Ans@1 | Ans@5 | EM | F1 |
+| --- | --- | --- | --- | --- |
+| BM25, stemmed | **0.787** | **0.924** | 0.123 | 0.234 |
+| BM25, no stemming | 0.772 | 0.913 | 0.121 | 0.227 |
+| TF-IDF cosine | 0.738 | 0.908 | 0.111 | 0.215 |
+| BM25 + sentence rerank | 0.783 | 0.919 | 0.127 | **0.240** |
+| reader alone, gold paragraph (2,000 questions) | | | 0.143 | 0.257 |
 
 95% confidence intervals for recall@1: BM25 [0.755, 0.771], no stemming [0.739, 0.756],
 TF-IDF [0.705, 0.723], BM25 + rerank [0.755, 0.771].
