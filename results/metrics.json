@@ -1,0 +1,129 @@
+{
+  "comparisons": [
+    {
+      "a": "bm25_rerank",
+      "b": "bm25",
+      "delta_recall@1": 0.0001,
+      "p_value": 1.0
+    },
+    {
+      "a": "bm25",
+      "b": "tfidf",
+      "delta_recall@1": 0.0489,
+      "p_value": 0.0
+    },
+    {
+      "a": "bm25",
+      "b": "bm25_nostem",
+      "delta_recall@1": 0.0152,
+      "p_value": 0.0
+    }
+  ],
+  "configs": {
+    "bm25": {
+      "description": "Okapi BM25, stopwords removed, light stemming",
+      "metrics": {
+        "answer_in_context@1": 0.7865,
+        "answer_in_context@5": 0.9237,
+        "exact_match": 0.1234,
+        "f1": 0.2341,
+        "mrr@10": 0.8294,
+        "ndcg@10": 0.8576,
+        "recall@1": 0.763,
+        "recall@10": 0.9444,
+        "recall@20": 0.9647,
+        "recall@5": 0.9186
+      },
+      "rerank_depth": 0,
+      "retriever": "bm25",
+      "stemming": true
+    },
+    "bm25_nostem": {
+      "description": "BM25 with stopwords removed and no stemming",
+      "metrics": {
+        "answer_in_context@1": 0.7723,
+        "answer_in_context@5": 0.9128,
+        "exact_match": 0.1207,
+        "f1": 0.2272,
+        "mrr@10": 0.8161,
+        "ndcg@10": 0.8451,
+        "recall@1": 0.7478,
+        "recall@10": 0.9344,
+        "recall@20": 0.9572,
+        "recall@5": 0.9044
+      },
+      "rerank_depth": 0,
+      "retriever": "bm25",
+      "stemming": false
+    },
+    "bm25_rerank": {
+      "description": "BM25 top 20 reranked by sentence overlap with the question",
+      "metrics": {
+        "answer_in_context@1": 0.7833,
+        "answer_in_context@5": 0.9194,
+        "exact_match": 0.127,
+        "f1": 0.2397,
+        "mrr@10": 0.8284,
+        "ndcg@10": 0.8564,
+        "recall@1": 0.7631,
+        "recall@10": 0.9426,
+        "recall@20": 0.9647,
+        "recall@5": 0.9132
+      },
+      "rerank_depth": 20,
+      "retriever": "bm25",
+      "stemming": true
+    },
+    "tfidf": {
+      "description": "TF-IDF cosine, stopwords removed, light stemming",
+      "metrics": {
+        "answer_in_context@1": 0.738,
+        "answer_in_context@5": 0.9079,
+        "exact_match": 0.1114,
+        "f1": 0.2146,
+        "mrr@10": 0.7935,
+        "ndcg@10": 0.8286,
+        "recall@1": 0.7141,
+        "recall@10": 0.9372,
+        "recall@20": 0.9628,
+        "recall@5": 0.8985
+      },
+      "rerank_depth": 0,
+      "retriever": "tfidf",
+      "stemming": true
+    }
+  },
+  "corpus": {
+    "articles": 48,
+    "mean_paragraph_words": 122.8,
+    "paragraphs": 2067,
+    "queries": 10570,
+    "queries_with_multiple_golds": 5625,
+    "words": 253780
+  },
+  "oracle_reader": {
+    "description": "same lexical reader given the gold paragraph, so it isolates reader error",
+    "exact_match": 0.1425,
+    "f1": 0.2571,
+    "sample_size": 2000
+  },
+  "reader": "lexical extractive baseline (no model called)",
+  "recall@1_ci95": {
+    "bm25": [
+      0.7547,
+      0.771
+    ],
+    "bm25_nostem": [
+      0.739,
+      0.7561
+    ],
+    "bm25_rerank": [
+      0.7546,
+      0.7711
+    ],
+    "tfidf": [
+      0.705,
+      0.7225
+    ]
+  }
+}
